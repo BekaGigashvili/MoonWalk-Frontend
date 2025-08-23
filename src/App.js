@@ -1,0 +1,78 @@
+import './App.css';
+import { Canvas } from '@react-three/fiber';
+import MoonScene from './components/MoonScene/MoonScene';
+import { Typewriter } from 'react-simple-typewriter';
+import Stars from './components/Stars/Stars';
+import { useState, useEffect } from 'react';
+import EarthScene from './components/EarthScene/EarthScene'
+import AuthPage from './components/AuthForm/AuthPage';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import MainPage from './components/MainPage/MainPage';
+
+function App() {
+  const [clicked, setClicked] = useState(false);
+  const [showForm, setShowForm] = useState(false);
+  const [showMoon, setShowMoon] = useState(true);
+  const [showEarth, setShowEarth] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  const handleSpeedChange = (speed) => {
+
+    if (clicked && speed <= 0 && !showForm) {
+      setShowForm(true);
+    }
+
+    if (!showMoon && speed <= 3.7 && !showEarth) {
+      setShowEarth(true);
+    }
+  };
+
+  const handleLoginSuccess = (token) => {
+    localStorage.setItem('jwt_token', token);
+    setIsAuthenticated(true);
+  };
+
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={
+          <div className="App">
+            <Stars count={300} buttonClicked={clicked} onSpeedChange={handleSpeedChange} />
+
+            <Canvas camera={{ position: [0, 0, 15], fov: 50 }}>
+              <MoonScene buttonClicked={clicked} showMoon={showMoon} setShowMoon={setShowMoon} />
+              {<EarthScene active={showEarth} />}
+            </Canvas>
+
+            {!clicked && (
+              <>
+                <div className="overlay-text">
+                  <Typewriter
+                    words={['Hello, explorer...', 'Welcome to the dark side of the moon.']}
+                    loop={false}
+                    cursor
+                    cursorStyle="|"
+                    typeSpeed={70}
+                    deleteSpeed={40}
+                    delaySpeed={1500}
+                  />
+                </div>
+                <button className="zoom-button" onClick={() => setClicked(true)}>
+                  Start Journey
+                </button>
+              </>
+            )}
+            {showForm && (
+              <AuthPage onLoginSuccess={handleLoginSuccess}/>
+            )}
+          </div>
+        } />
+
+        <Route path="/main" element={<MainPage />} />
+      </Routes>
+    </Router>
+  );
+}
+
+
+export default App;
