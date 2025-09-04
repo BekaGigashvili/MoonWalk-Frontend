@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import "./SystemAdminPage.css";
+import "./SystemAdminPage.scss";
 
 const SystemAdminPage = () => {
   const [selected, setSelected] = useState("");

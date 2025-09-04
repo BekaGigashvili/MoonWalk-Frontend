@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./Gallery.css";
+import "./Gallery.scss";
 
 const Carousel = () => {
   // list of your images in /public/gallery

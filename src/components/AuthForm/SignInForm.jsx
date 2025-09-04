@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import "./AuthForm.css";
+import "./AuthForm.scss";
 import { useNavigate } from 'react-router-dom';
 
 const SignInForm = ({ onSwitchToSignUp, onLoginSuccess }) => {

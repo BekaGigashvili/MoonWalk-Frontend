@@ -1,4 +1,4 @@
-import './App.css';
+import './App.scss';
 import { Canvas } from '@react-three/fiber';
 import MoonScene from './components/MoonScene/MoonScene';
 import { Typewriter } from 'react-simple-typewriter';

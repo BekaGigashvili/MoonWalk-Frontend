@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import "./MainPage.css";
+import "./MainPage.scss";
 import OrderForm from "./OrderForm";
 import Gallery from "./Gallery";
 

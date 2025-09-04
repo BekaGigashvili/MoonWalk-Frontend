@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import './HotelAdminPage.css';
+import './HotelAdminPage.scss';
 
 const HotelAdminPage = () => {
   const [selected, setSelected] = useState("");

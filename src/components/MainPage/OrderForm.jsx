@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import "./OrderForm.css";
+import "./OrderForm.scss";
 
 const OrderForm = () => {
   const [hotels, setHotels] = useState([]);
