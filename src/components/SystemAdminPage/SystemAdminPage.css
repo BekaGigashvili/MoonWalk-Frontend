@@ -1,0 +1,158 @@
+.system-admin-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* horizontal center */
+  padding-top: 40px;
+  /* space from top */
+  min-height: 100vh;
+  /* full page height */
+  background-color: #f5f5f5;
+  /* light background */
+}
+
+.system-admin-title {
+  margin-bottom: 20px;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.system-admin-dropdown {
+  padding: 10px 15px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  color: black;
+}
+
+.system-admin-table-container {
+  margin-top: 30px;
+  width: 80%;
+  display: flex;
+  justify-content: center;
+}
+
+.system-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.system-admin-table th,
+.system-admin-table td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.system-admin-table th {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+}
+
+.system-admin-table tr:hover {
+  background-color: #f1f1f1;
+}
+
+.system-admin-table td {
+  color: #333;
+}
+
+.add-rocket-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 300px;
+  margin-top: 20px;
+}
+
+.add-rocket-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.add-rocket-form input {
+  padding: 6px 8px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+  margin-top: 5px;
+}
+
+.add-rocket-form button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: #007bff;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-rocket-form button:hover {
+  background-color: #0056b3;
+}
+
+.add-trip-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 300px;
+  margin-top: 20px;
+}
+
+.add-trip-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.add-trip-form input {
+  padding: 6px 8px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+  margin-top: 5px;
+}
+
+.add-trip-form button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: #007bff;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-trip-form button:hover {
+  background-color: #0056b3;
+}
+
+.logout-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 8px 14px;
+  background-color: #dc3545;
+  /* Bootstrap red */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.logout-button:hover {
+  background-color: #b02a37;
+  /* darker red */
+}

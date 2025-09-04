@@ -7,7 +7,6 @@ const Earth = ({ active }) => {
   const atmosphereRef = useRef();
   const earthTexture = useLoader(TextureLoader, "/earth.jpg");
 
-  // Initialize scale on mount
   useEffect(() => {
     if (earthRef.current && atmosphereRef.current) {
       earthRef.current.scale.set(0, 0, 0);
@@ -21,16 +20,13 @@ const Earth = ({ active }) => {
     earthRef.current.rotation.y += 0.001;
 
     const targetScale = active ? 1 : 0;
-    const scaleSpeed = 0.01; // smaller step for smoother transition
+    const scaleSpeed = 0.01; 
 
-    // Get current scale (all axes are the same)
     let currentScale = earthRef.current.scale.x;
 
     if (active && currentScale < targetScale) {
-      // increase scale smoothly, clamp to 1
       currentScale = Math.min(currentScale + scaleSpeed, targetScale);
     } else if (!active && currentScale > targetScale) {
-      // decrease scale smoothly, clamp to 0
       currentScale = Math.max(currentScale - scaleSpeed, targetScale);
     }
 
@@ -58,13 +54,11 @@ const Earth = ({ active }) => {
 
   return (
     <group position={[0, -5, 0]}>
-      {/* Earth */}
       <mesh ref={earthRef}>
         <sphereGeometry args={[9, 64, 64]} />
         <meshStandardMaterial map={earthTexture} />
       </mesh>
 
-      {/* Atmosphere Glow */}
       <mesh ref={atmosphereRef}>
         <sphereGeometry args={[9, 64, 64]} />
         <shaderMaterial

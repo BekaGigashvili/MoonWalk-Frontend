@@ -3,18 +3,20 @@ import { Canvas } from '@react-three/fiber';
 import MoonScene from './components/MoonScene/MoonScene';
 import { Typewriter } from 'react-simple-typewriter';
 import Stars from './components/Stars/Stars';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import EarthScene from './components/EarthScene/EarthScene'
 import AuthPage from './components/AuthForm/AuthPage';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import MainPage from './components/MainPage/MainPage';
+import HotelAdminPage from './components/HotelAdminPage/HotelAdminPage';
+import ProtectedRoute from './components/ProtectedRoute';
+import SystemAdminPage from './components/SystemAdminPage/SystemAdminPage';
 
 function App() {
   const [clicked, setClicked] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [showMoon, setShowMoon] = useState(true);
   const [showEarth, setShowEarth] = useState(false);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   const handleSpeedChange = (speed) => {
 
@@ -29,7 +31,6 @@ function App() {
 
   const handleLoginSuccess = (token) => {
     localStorage.setItem('jwt_token', token);
-    setIsAuthenticated(true);
   };
 
   return (
@@ -63,16 +64,31 @@ function App() {
               </>
             )}
             {showForm && (
-              <AuthPage onLoginSuccess={handleLoginSuccess}/>
+              <AuthPage onLoginSuccess={handleLoginSuccess} />
             )}
           </div>
         } />
 
         <Route path="/main" element={<MainPage />} />
+        <Route
+          path="/hotel-admin"
+          element={
+            <ProtectedRoute role="HOTEL_ADMIN">
+              <HotelAdminPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/system-admin"
+          element={
+            <ProtectedRoute role="SYSTEM_ADMIN">
+              <SystemAdminPage />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </Router>
   );
 }
-
 
 export default App;

@@ -22,9 +22,7 @@ const SignUpForm = ({ onSwitchToSignIn }) => {
       if (response.status === 201) {
         setSuccess(true);
         setErrorMessage("");
-        setTimeout(() => {
-          onSwitchToSignIn();
-        }, 5000);
+        onSwitchToSignIn();
       } else {
         setErrorMessage(response.data?.message || "Registration failed");
       }
@@ -55,7 +53,7 @@ const SignUpForm = ({ onSwitchToSignIn }) => {
         <input type="text" name="lastName" placeholder="Last Name" required />
         <input type="email" name="email" placeholder="Email Address" required />
         <input type="password" name="password" placeholder="Password" required />
-        <button type="submit" onClick={onSwitchToSignIn}>Submit</button>
+        <button type="submit">Submit</button>
         <p onClick={onSwitchToSignIn}>Already have an account?</p>
       </form>
     </div>

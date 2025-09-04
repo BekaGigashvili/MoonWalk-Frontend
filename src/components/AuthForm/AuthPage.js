@@ -3,7 +3,7 @@ import RegistrationForm from "./SignUpForm";
 import SignInForm from "./SignInForm";
 
 const AuthPage = () => {
-  const [view, setView] = useState("signIn"); // 'signUp' | 'signIn'
+  const [view, setView] = useState("signIn");
 
   return (
     <>

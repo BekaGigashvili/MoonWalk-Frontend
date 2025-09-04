@@ -7,14 +7,12 @@ const Stars = ({ count = 300, buttonClicked, onSpeedChange }) => {
   const buttonClickedRef = useRef(buttonClicked);
   const maxSpeed = 15;
   const speedRef = useRef(0);
-  const onSpeedChangeRef = useRef(onSpeedChange); // store callback in a ref
+  const onSpeedChangeRef = useRef(onSpeedChange);
 
-  // Keep buttonClickedRef updated
   useEffect(() => {
     buttonClickedRef.current = buttonClicked;
   }, [buttonClicked]);
 
-  // Keep onSpeedChangeRef updated with latest prop
   useEffect(() => {
     onSpeedChangeRef.current = onSpeedChange;
   }, [onSpeedChange]);
@@ -35,7 +33,6 @@ const Stars = ({ count = 300, buttonClicked, onSpeedChange }) => {
     let accelerating = true;
     const trailLength = 15;
 
-    // Initialize stars once
     starsRef.current = Array.from({ length: count }, () => {
       const x = centerX + (Math.random() - 0.5) * width;
       const y = centerY + (Math.random() - 0.5) * height;
@@ -53,7 +50,6 @@ const Stars = ({ count = 300, buttonClicked, onSpeedChange }) => {
     const draw = () => {
       frameCount.current++;
 
-      // Clear background
       ctx.fillStyle = 'black';
       ctx.fillRect(0, 0, width, height);
 
@@ -68,7 +64,6 @@ const Stars = ({ count = 300, buttonClicked, onSpeedChange }) => {
           star.x += dirX * speedRef.current;
           star.y += dirY * speedRef.current;
 
-          // Acceleration & deceleration
           if (accelerating) {
             speedRef.current += 0.00003 * times * times;
             if (speedRef.current >= maxSpeed) {
@@ -83,14 +78,12 @@ const Stars = ({ count = 300, buttonClicked, onSpeedChange }) => {
             }
           }
 
-          // Call the latest onSpeedChange without re-running effect
           onSpeedChangeRef.current(speedRef.current);
 
           if (times < 2) {
             times += 0.0005;
           }
 
-          // Reset if trail is out of bounds
           const trailOutOfBounds = star.history.every(pos =>
             pos.x < -trailLength ||
             pos.x > width + trailLength ||
@@ -105,13 +98,11 @@ const Stars = ({ count = 300, buttonClicked, onSpeedChange }) => {
           }
         }
 
-        // Add position to history
         star.history.push({ x: star.x, y: star.y });
         if (star.history.length > trailLength) {
           star.history.shift();
         }
 
-        // Draw trail
         ctx.beginPath();
         for (let i = 0; i < star.history.length - 1; i++) {
           const pos = star.history[i];
@@ -124,7 +115,6 @@ const Stars = ({ count = 300, buttonClicked, onSpeedChange }) => {
         }
         ctx.stroke();
 
-        // Draw star dot
         const lastPos = star.history[star.history.length - 1];
         const starOpacity = buttonClickedRef.current ? 1 : 0.5 + 0.5 * Math.sin(frameCount.current * 0.05 + star.phase);
         ctx.beginPath();
@@ -151,7 +141,7 @@ const Stars = ({ count = 300, buttonClicked, onSpeedChange }) => {
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [count]); // no onSpeedChange here
+  }, [count]);
 
   return (
     <canvas

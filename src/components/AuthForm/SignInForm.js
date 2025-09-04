@@ -17,11 +17,21 @@ const SignInForm = ({ onSwitchToSignUp, onLoginSuccess }) => {
 
     try {
       const response = await axios.post("http://localhost:8080/auth/login", formData);
-      const token = response.data.token; // JWT from backend
+      const { token, role } = response.data;
 
       if (token) {
         localStorage.setItem("jwt_token", token);
-        navigate('/main');
+        localStorage.setItem("user_role", role);
+
+        if (role === "HOTEL_ADMIN") {
+          navigate('/hotel-admin');
+        }else if (role === "SYSTEM_ADMIN"){
+          navigate('/system-admin')
+        }
+          else {
+          navigate('/main');
+        }
+
       } else {
         setErrorMessage("Login failed");
       }
